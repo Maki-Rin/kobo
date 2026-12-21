@@ -9,13 +9,19 @@ import MarkdownContent from '@/components/MarkdownContent';
 import WorkModalCard from '@/components/WorkModalCard';
 import { MachineTags, StatusBadge, Tag, TypeBadge } from './Labels';
 
-function Cover({ src, alt, className, sizes, position = '' }: { src: string; alt: string; className: string; sizes: string; position?: string }) {
+function Cover({ src, alt, className, sizes, position = '', event = false }: { src: string; alt: string; className: string; sizes: string; position?: string; event?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-neutral-100 ${className}`}>
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} className={`object-cover transition-transform duration-300 group-hover:scale-[1.015] ${position}`} />
       ) : (
-        <div className='flex size-full items-center justify-center text-sm text-neutral-400'>画像なし</div>
+        <div className='flex size-full items-center justify-center'>
+          {event ? (
+            <Image src='/images/kobo-event-logo.png' alt='' width={878} height={415} className='w-3/5 max-w-56 mix-blend-multiply opacity-80' />
+          ) : (
+            <Image src='/kobo.svg' alt='' width={64} height={64} className='size-16 rounded-md opacity-80' />
+          )}
+        </div>
       )}
     </div>
   );
@@ -39,6 +45,7 @@ export function ArticleCard({ entry, featured = false }: { entry: Entry; feature
       <Cover
         src={entry.coverImage}
         alt=''
+        event={entry.collection === 'events'}
         className={`rounded-lg ${featured ? 'aspect-[16/10]' : 'aspect-video'}`}
         sizes={featured ? '(min-width: 768px) 45vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
       />
@@ -60,7 +67,7 @@ export function ArticleRow({ entry }: { entry: Entry }) {
   return (
     <Link href={feedHref(entry)} className='group block border-b border-neutral-200 py-7'>
       <article className='grid gap-5 sm:grid-cols-[13rem_1fr]'>
-        <Cover src={entry.coverImage} alt={entry.title} className='aspect-[4/3] rounded-lg sm:aspect-auto sm:min-h-40' sizes='(min-width: 640px) 13rem, 100vw' />
+        <Cover src={entry.coverImage} alt={entry.title} event={entry.collection === 'events'} className='aspect-[4/3] rounded-lg sm:aspect-auto sm:min-h-40' sizes='(min-width: 640px) 13rem, 100vw' />
         <div className='flex min-w-0 flex-col justify-between py-1'>
           <div>
             <div className='mb-2 flex flex-wrap items-center gap-3 text-xs text-neutral-500'>
@@ -123,7 +130,7 @@ export function EventCard({ entry, past }: { entry: Entry; past: boolean }) {
       href={`/events/${entry.id}`}
       className='group flex h-full flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5'
     >
-      <Cover src={entry.coverImage} alt={entry.title} className='aspect-[4/3]' sizes='(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' position='object-top' />
+      <Cover src={entry.coverImage} alt={entry.title} className='aspect-[4/3]' sizes='(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' position='object-top' event />
       <div className='flex flex-1 flex-col gap-2 p-4'>
         <div>
           {past ? (
