@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!entry) return { title: 'イベントが見つかりません' };
   return {
     title: entry.title,
+    alternates: { canonical: `/events/${entry.id}` },
     description: excerptOf(entry),
     openGraph: { title: entry.title, description: excerptOf(entry), images: entry.coverImage ? [entry.coverImage] : [] },
   };
@@ -119,6 +120,16 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
             </p>
           </div>
 
+          {announced &&
+            (past ? (
+              <section>
+                <SectionHeading title='開催前のお知らせ' />
+                {announcementBody}
+              </section>
+            ) : (
+              announcementBody
+            ))}
+
           {!announced && (
             <div className='space-y-6'>
               {poster}
@@ -147,18 +158,6 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
           {past && !record && <p className='text-sm text-neutral-500'>このイベントの開催報告はまだありません。</p>}
 
-          {announced &&
-            (past ? (
-              <details className='group border-t border-neutral-200 pt-6'>
-                <summary className='cursor-pointer list-none font-bold [&::-webkit-details-marker]:hidden'>
-                  開催前のお知らせ
-                  <span className='ml-2 text-sm font-normal text-neutral-500 group-open:hidden'>（開く）</span>
-                </summary>
-                <div className='mt-6'>{announcementBody}</div>
-              </details>
-            ) : (
-              announcementBody
-            ))}
         </div>
       </main>
       <Footer />

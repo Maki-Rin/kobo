@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -6,6 +7,10 @@ import CompactPrinterStatus from '@/components/CompactPrinterStatus';
 import { ArticleCard, EventCard, WorkCard } from '@/components/content/Cards';
 import { SectionHeading } from '@/components/content/Labels';
 import { getEntries, getEvents, getFeed } from '@/lib/content';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default async function HomePage() {
   const [articles, works, events] = await Promise.all([getFeed(), getEntries('works'), getEvents()]);

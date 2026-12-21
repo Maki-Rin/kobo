@@ -45,7 +45,7 @@ export function publishChecks(entry: Entry, today = todayInTokyo()): PublishChec
       if (upcoming && !entry.place.trim()) warn('場所が空です');
       if (upcoming && !entry.startTime) warn('開始時刻が空です');
     }
-    if (!entry.coverImage) warn(entry.reportOnly ? '代表の写真がありません' : '告知画像がありません。一覧のカードが「画像なし」になります');
+    if (!entry.coverImage) warn(entry.reportOnly ? '代表の写真がありません' : '告知画像がありません。一覧のカードがロゴの仮画像になります');
   }
 
   return checks;

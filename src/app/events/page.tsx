@@ -6,6 +6,7 @@ import { EmptyNote, SectionHeading } from '@/components/content/Labels';
 import { getEvents } from '@/lib/content';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/events' },
   title: 'イベント',
   description: '立命館大学OIC KOBOが開催するワークショップやイベントの予定と、これまでの開催報告。',
 };
