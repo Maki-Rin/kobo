@@ -7,6 +7,7 @@ import { PageHeading } from '@/components/content/Labels';
 import { getPublicPrinters } from '@/lib/printers-server';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/printers' },
   title: '3Dプリンター稼働状況 | KOBO',
   description: 'KOBOの3Dプリンターが今空いているかを確認できます。',
 };

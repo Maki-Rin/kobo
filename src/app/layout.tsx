@@ -83,9 +83,6 @@ export const metadata: Metadata = {
   verification: {
     google: 'ZDKD7epdSCSsAka9gbtuUxsMqcFoU65ciK9QatLodss',
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
 };
 
 // 構造化データ（JSON-LD）

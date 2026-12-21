@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!entry) return { title: 'イベントが見つかりません' };
   return {
     title: entry.title,
+    alternates: { canonical: `/events/${entry.id}` },
     description: excerptOf(entry),
     openGraph: { title: entry.title, description: excerptOf(entry), images: entry.coverImage ? [entry.coverImage] : [] },
   };

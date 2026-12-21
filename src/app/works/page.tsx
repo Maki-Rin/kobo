@@ -7,6 +7,7 @@ import { getEntries, machines } from '@/lib/content';
 import WorksGallery from '@/components/WorksGallery';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/works' },
   title: '作例一覧',
   description: 'KOBOの機材を使って制作された作例を、写真と使用機材から探せます。',
 };
