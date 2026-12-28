@@ -30,6 +30,14 @@ const paths = {
       <circle cx='10' cy='7' r='4' />
     </>
   ),
+  calendar: (
+    <>
+      <path d='M8 2v4' />
+      <path d='M16 2v4' />
+      <rect width='18' height='18' x='3' y='4' rx='2' />
+      <path d='M3 10h18' />
+    </>
+  ),
   account: (
     <>
       <circle cx='12' cy='8' r='5' />

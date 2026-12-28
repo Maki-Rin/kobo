@@ -38,6 +38,7 @@ import {
   type StagedImage, deleteEntry } from '@/lib/editor/entries';
 import { isCollection } from '@/lib/content-schema';
 import { savePeople } from '@/lib/editor/people';
+import { saveClosures } from '@/lib/editor/hours';
 import { ConflictError, ContentStoreError } from '@/lib/editor/store';
 import { renderPreviewHtml } from '@/lib/editor/preview';
 import { limitEditorRequest, RateLimitError } from '@/lib/editor/rate-limit';
@@ -318,5 +319,15 @@ export async function savePeopleAction(input: { people: unknown; baseSha: string
       : [];
     await savePeople(user, { people: input.people, baseSha: input.baseSha ?? null, images });
     revalidatePath('/admin/people');
+  });
+}
+
+export async function saveClosuresAction(input: { closures: unknown; baseSha: string }) {
+  return attempt(async () => {
+    const user = await requireUser();
+    await limitEditorRequest('save', 30, 3600, user.id);
+    const closures = await saveClosures(user, { closures: input.closures, baseSha: String(input.baseSha) });
+    revalidatePath('/admin/hours');
+    return closures;
   });
 }
