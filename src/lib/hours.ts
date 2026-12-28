@@ -7,6 +7,12 @@ export interface DayHours {
   label: string | null;
 }
 
+export interface Closure {
+  from: string;
+  to: string;
+  label: string;
+}
+
 export interface HoursConfig {
   regular: { days: number[]; open: string; close: string };
   periods: { from: string; to: string; label: string; closed?: boolean; open?: string; close?: string }[];
@@ -66,7 +72,7 @@ export function openState(now: Date, config = hoursConfig): { state: OpenState; 
 }
 
 export function nextOpenDay(now: Date, config = hoursConfig): DayHours | null {
-  for (let offset = 1; offset <= 60; offset++) {
+  for (let offset = 1; offset <= 366; offset++) {
     const day = hoursOn(new Date(now.getTime() + offset * 86_400_000), config);
     if (day.open) return day;
   }
